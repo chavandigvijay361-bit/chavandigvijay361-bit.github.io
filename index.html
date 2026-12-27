@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Digvijay Singh Chavan | Data and Business Analyst</title>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#000000;--ink:#fff6e5;--soft:#d9c8a4;--cyan:#ffc247;--amber:#ff8a1f}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
 body{background:#000 radial-gradient(circle at 75% 35%,#7a3600 0,#2b1700 30%,#000 70%) fixed;color:var(--ink);font:17px/1.6 "Instrument Sans",sans-serif}
-h1,h2,h3{font-family:"Bricolage Grotesque",sans-serif;line-height:1.05}
-h1{font-size:clamp(2.8rem,8vw,6rem);max-width:11ch}
+h1,h2,h3{font-family:"Orbitron",sans-serif;line-height:1.05}
+h1{font-size:clamp(2.2rem,6vw,4.6rem);max-width:11ch}
 h2{font-size:2.2rem;margin-bottom:24px}
 a{color:var(--cyan)}
 a:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
@@ -26,6 +26,49 @@ section{background:rgba(0,0,0,.85)}
 .card h3{margin-bottom:12px;color:var(--cyan)}
 .card p{color:var(--soft)}
 li{margin-bottom:8px}
+h1{text-shadow:0 0 18px #ff8a1f}
+.btn{box-shadow:0 6px 0 #9a4a00;animation:pulse 1.6s infinite}
+.btn:active{transform:translateY(5px);box-shadow:0 1px 0 #9a4a00}
+.card:hover{border-color:var(--cyan);box-shadow:0 0 28px #ff8a1f}
+#xp{color:var(--cyan);font:900 1.6rem "Orbitron",sans-serif}
+@keyframes pulse{50%{filter:brightness(1.3)}}
+@media (prefers-reduced-motion:reduce){.btn{animation:none}}
+h2{color:var(--cyan);text-shadow:0 0 14px #ff8a1f}
+.projects{counter-reset:lv}
+.card{position:relative;overflow:hidden;counter-increment:lv;border-width:2px;clip-path:polygon(18px 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%,0 18px)}
+.card::before{content:"Level " counter(lv);display:block;color:var(--amber);font:700 .8rem "Orbitron",sans-serif;margin-bottom:8px}
+.card::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 40%,#ffc24755 50%,transparent 60%);transform:translateX(-100%);transition:transform .6s}
+.card:hover::after,.card:focus-visible::after{transform:translateX(100%)}
+.card:hover,.card:focus-visible{box-shadow:inset 0 0 30px #ff8a1f;border-color:var(--cyan)}
+.slots{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.slot{min-height:90px;background:#17100a;color:var(--ink);border:2px solid #8a6420;border-radius:10px;font:700 .95rem "Orbitron",sans-serif;cursor:pointer;transition:transform .15s}
+.slot:hover{transform:translateY(-6px)}
+.slot.on{background:var(--amber);color:#000;box-shadow:0 0 26px var(--amber);animation:pop .35s}
+#info{margin-top:20px;font-size:1.15rem;color:var(--soft)}
+details{border-left:4px solid var(--amber);background:#17100a;margin-bottom:14px;padding:16px 20px}
+summary{cursor:pointer;font:700 1rem "Orbitron",sans-serif}
+details p{margin-top:10px;color:var(--soft)}
+details[open]{animation:pop .35s}
+@keyframes pop{50%{transform:scale(1.04)}}
+@media (prefers-reduced-motion:reduce){.slot.on,details[open]{animation:none}}
+/* one animation per section; each replays when it scrolls into view */
+header h1{animation:glitch 3s steps(1) infinite}
+@keyframes glitch{92%{text-shadow:-5px 0 #ff5d73,5px 0 #ffc247;transform:translateX(3px)}95%{text-shadow:5px 0 #ff5d73,-5px 0 #ffc247;transform:translateX(-3px)}}
+#work.seen .card{animation:drop .7s backwards}
+@keyframes drop{from{opacity:0;translate:0 -70px;scale:1.15}}
+.seen .slot{animation:flip .6s backwards}
+.seen .slot.on{animation:flip .6s backwards,pop .35s}
+@keyframes flip{from{opacity:0;rotate:y 90deg;scale:.6}}
+.seen details{animation:slide .6s backwards}
+@keyframes slide{from{opacity:0;translate:-120px 0}}
+.seen :nth-child(2){animation-delay:.12s}
+.seen :nth-child(3){animation-delay:.24s}
+.seen :nth-child(4){animation-delay:.36s}
+.seen :nth-child(5){animation-delay:.48s}
+.seen :nth-child(6){animation-delay:.6s}
+footer.seen h2{animation:power 1.2s}
+@keyframes power{0%,30%,50%{opacity:.1}20%,40%,100%{opacity:1}}
+@media (prefers-reduced-motion:reduce){*,.seen *{animation:none!important}}
 </style>
 </head>
 <body>
@@ -34,11 +77,12 @@ li{margin-bottom:8px}
 <header>
   <h1>Digvijay Singh Chavan</h1>
   <p>Data and business analyst in Pune. I turn raw data into dashboards people can act on, using SQL, Power BI and Excel.</p>
-  <a class="btn" href="#work">See my dashboards</a>
+  <a class="btn" href="#work">Press start</a>
+  <p>Tap the robot to collect XP: <strong id="xp">0</strong></p>
 </header>
 
 <section id="work">
-  <h2>Projects</h2>
+  <h2>Select your level</h2>
   <div class="projects">
     <a class="card" href="https://github.com/chavandigvijay361-bit/superstore-sales-dashboard">
       <h3>Superstore sales</h3>
@@ -56,14 +100,23 @@ li{margin-bottom:8px}
 </section>
 
 <section>
-  <h2>Experience and skills</h2>
-  <ul>
-    <li>Business Analyst intern, KPMG India, healthcare domain (March to May 2025)</li>
-    <li>SQL and MySQL, Power BI, DAX, Advanced Excel</li>
-    <li>JIRA, Agile and Scrum</li>
-    <li>CBAP certification</li>
-    <li>B.Com (Hons.), Banking and Financial Support Services</li>
-  </ul>
+  <h2>Skill inventory</h2>
+  <div class="slots">
+    <button class="slot on" data-info="Querying, joining and summarising data.">SQL and MySQL</button>
+    <button class="slot" data-info="Building interactive dashboards.">Power BI</button>
+    <button class="slot" data-info="Writing measures and calculations in Power BI.">DAX</button>
+    <button class="slot" data-info="Cleaning and analysing data in spreadsheets.">Advanced Excel</button>
+    <button class="slot" data-info="Tracking tasks and user stories.">JIRA</button>
+    <button class="slot" data-info="Working in sprints with a team.">Agile and Scrum</button>
+  </div>
+  <p id="info" aria-live="polite">Querying, joining and summarising data.</p>
+</section>
+
+<section>
+  <h2>Quest log</h2>
+  <details open><summary>Business Analyst intern, KPMG India</summary><p>Healthcare domain, March to May 2025.</p></details>
+  <details><summary>Certification unlocked: CBAP</summary><p>Business analysis certification.</p></details>
+  <details><summary>Training ground: B.Com (Hons.)</summary><p>Banking and Financial Support Services.</p></details>
 </section>
 
 <footer>
@@ -72,6 +125,18 @@ li{margin-bottom:8px}
 </footer>
 
 <script>
+// Start each section's animation when it comes into view
+const watcher = new IntersectionObserver(list => list.forEach(e =>
+  e.target.classList.toggle('seen', e.isIntersecting)), { threshold: 0.2 });
+document.querySelectorAll('section, footer').forEach(el => watcher.observe(el));
+
+// Skill inventory: show details for the selected skill
+document.querySelectorAll('.slot').forEach(btn => btn.addEventListener('click', () => {
+  document.querySelector('.slot.on').classList.remove('on');
+  btn.classList.add('on');
+  document.getElementById('info').textContent = btn.dataset.info;
+}));
+
 // Project cards: add new public repos automatically
 const box = document.querySelector('.projects');
 const shown = box.innerHTML.toLowerCase();
@@ -144,21 +209,27 @@ if (!still) {
   scene.add(robot);
   head.position.y = 2;
   robot.add(head);
-  part(B(2.2, 1.6, 1.7), gold, 0, 0, 0, head);
-  part(B(1.8, 0.8, 0.1), dark, 0, 0, 0.88, head);
-  const eyes = [-0.45, 0.45].map(x => part(S(0.19), orange, x, 0, 0.95, head));
-  part(C(0.05, 0.6), dark, 0, 1.1, 0, head);
-  part(S(0.18), orange, 0, 1.45, 0, head);
-  [-1.2, 1.2].forEach(x => part(C(0.35, 0.25), dark, x, 0, 0, head).rotation.z = Math.PI / 2);
+  const pink = mat(0xff5d73, 0x66101c), white = mat(0xffffff, 0x777777);
+  part(S(1.35), gold, 0, 0, 0, head).scale.set(1.15, 0.95, 1);
+  part(S(1.05), dark, 0, -0.05, 0.42, head).scale.set(1.12, 0.78, 1);
+  const eyes = [-0.45, 0.45].map(x => {
+    const eye = part(S(0.27), orange, x, 0.05, 1.42, head);
+    part(S(0.08), white, 0.09, 0.09, 0.25, eye);
+    return eye;
+  });
+  part(new THREE.TorusGeometry(0.2, 0.045, 12, 24, Math.PI), orange, 0, -0.33, 1.46, head).rotation.z = Math.PI;
+  [-0.82, 0.82].forEach(x => part(S(0.13), pink, x, -0.28, 1.27, head));
+  part(C(0.05, 0.5), dark, 0, 1.45, 0, head);
+  const bulb = part(S(0.22), orange, 0, 1.78, 0, head);
+  part(new THREE.TorusGeometry(1.6, 0.11, 12, 48, Math.PI), dark, 0, 0, 0, head);
+  [-1.6, 1.6].forEach(x => part(S(0.5), orange, x, 0, 0, head).scale.x = 0.6);
 
-  part(C(0.35, 0.4), dark, 0, 1, 0, robot);
-  part(B(2.4, 2.2, 1.4), gold, 0, -0.3, 0, robot);
-  part(B(1.4, 1, 0.1), dark, 0, -0.2, 0.73, robot);
-  const core = part(S(0.28), orange, 0, -0.2, 0.75, robot);
+  part(S(1.05), gold, 0, -0.55, 0, robot).scale.set(1, 1.05, 0.85);
+  const core = part(S(0.25), orange, 0, -0.5, 0.88, robot);
 
   function arm(side) {
     const g = new THREE.Group();
-    g.position.set(side * 1.55, 0.45, 0);
+    g.position.set(side * 1.15, -0.1, 0);
     robot.add(g);
     part(S(0.42), dark, 0, 0, 0, g);
     part(C(0.24, 1.5), gold, 0, -0.95, 0, g);
@@ -166,9 +237,34 @@ if (!still) {
     return g;
   }
   const leftArm = arm(-1), rightArm = arm(1);
-  [-0.65, 0.65].forEach(x => {
-    part(C(0.3, 1.2), dark, x, -2, 0, robot);
-    part(B(0.9, 0.45, 1.3), gold, x, -2.8, 0.15, robot);
+  const flames = [-0.5, 0.5].map(x => {
+    part(S(0.42), dark, x, -1.65, 0.1, robot).scale.y = 0.75;
+    const f = part(new THREE.ConeGeometry(0.22, 0.7, 16), orange, x, -2.3, 0.1, robot);
+    f.rotation.x = Math.PI;
+    return f;
+  });
+
+  // Gaming world: scrolling neon grid and floating gems
+  const grid = new THREE.GridHelper(60, 40, 0xff8a1f, 0x6b4a10);
+  grid.position.y = -4.5;
+  scene.add(grid);
+  const gems = Array.from({ length: 40 }, () => {
+    const g = part(new THREE.OctahedronGeometry(0.14), Math.random() > 0.5 ? gold : orange,
+      Math.random() * 24 - 12, Math.random() * 12 - 5, Math.random() * -8, scene);
+    return g;
+  });
+
+  // Tap the robot: jump, spin, score
+  let jumpStart = -10, xp = 0, now = 0;
+  const ray = new THREE.Raycaster(), tap = new THREE.Vector2();
+  addEventListener('click', e => {
+    if (e.target.closest('a')) return;
+    tap.set(e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2);
+    ray.setFromCamera(tap, camera);
+    if (scrollY < innerHeight / 2 && ray.intersectObject(robot, true).length) {
+      jumpStart = now;
+      document.getElementById('xp').textContent = xp += 10;
+    }
   });
 
   let mx = 0, my = 0, baseX = 0, baseY = 0;
@@ -191,9 +287,21 @@ if (!still) {
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   (function draw(time) {
     const t = still ? 0 : (time || 0) * 0.001;
-    robot.position.set(baseX, baseY + Math.sin(t * 1.5) * 0.2, 0);
-    robot.rotation.y = -0.25 + mx * 0.5;
-    head.rotation.set(my * 0.6, mx * 0.9, 0);
+    now = (time || 0) * 0.001;
+    const j = Math.min(1, (now - jumpStart) / 0.9); // 0 to 1 during a jump
+    const hop = still ? 0 : Math.sin(j * Math.PI);
+    robot.position.set(baseX, baseY + Math.sin(t * 2) * 0.25 + hop * 1.5, 0);
+    robot.rotation.y = -0.25 + mx * 0.5 + (j < 1 && !still ? j * Math.PI * 2 : 0);
+    head.rotation.z = Math.sin(t * 1.2) * 0.08;
+    flames.forEach(f => f.scale.y = 1 + Math.sin(t * 25) * 0.25 + hop);
+    bulb.scale.setScalar(1 + Math.sin(t * 6) * 0.2);
+    grid.position.z = (t * 2) % 1.5;
+    gems.forEach((g, i) => {
+      g.rotation.y = t * 2 + i;
+      if (!still) g.position.y = ((g.position.y + 5 + 0.01) % 12) - 5;
+    });
+    head.rotation.x = my * 0.5;
+    head.rotation.y = mx * 0.8;
     rightArm.rotation.z = 2.4 + Math.sin(t * 4) * 0.3; // waving
     leftArm.rotation.z = -0.2 - Math.sin(t * 1.5) * 0.08;
     eyes.forEach(e => e.scale.y = t % 4 > 3.85 ? 0.1 : 1); // blink
